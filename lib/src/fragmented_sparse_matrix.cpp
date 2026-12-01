@@ -13,8 +13,8 @@
 
 template<typename Data_, typename Index_>
 std::uintptr_t initialize_fragmented_sparse_matrix_raw(
-    const mattress::MatrixIndex nr,
-    const mattress::MatrixValue nc,
+    const mattress::Index nr,
+    const mattress::Value nc,
     const pybind11::list& data,
     const pybind11::list& indices,
     const bool byrow
@@ -42,7 +42,7 @@ std::uintptr_t initialize_fragmented_sparse_matrix_raw(
 
     auto tmp = std::make_unique<mattress::BoundMatrix>();
     tmp->ptr.reset(
-        new tatami::FragmentedSparseMatrix<mattress::MatrixValue, mattress::MatrixIndex, I<decltype(data_vec)>, I<decltype(idx_vec)> >( 
+        new tatami::FragmentedSparseMatrix<mattress::Value, mattress::Index, I<decltype(data_vec)>, I<decltype(idx_vec)> >( 
             nr,
             nc,
             std::move(data_vec),
@@ -62,8 +62,8 @@ std::uintptr_t initialize_fragmented_sparse_matrix_raw(
 
 template<typename Data_>
 std::uintptr_t initialize_fragmented_sparse_matrix_itype(
-    const mattress::MatrixIndex nr,
-    const mattress::MatrixValue nc,
+    const mattress::Index nr,
+    const mattress::Value nc,
     const pybind11::list& data,
     const pybind11::list& indices,
     const bool byrow,
@@ -99,8 +99,8 @@ std::uintptr_t initialize_fragmented_sparse_matrix_itype(
 }
 
 std::uintptr_t initialize_fragmented_sparse_matrix(
-    const mattress::MatrixIndex nr,
-    const mattress::MatrixValue nc,
+    const mattress::Index nr,
+    const mattress::Value nc,
     const pybind11::list& data,
     const pybind11::list& indices,
     const bool byrow,

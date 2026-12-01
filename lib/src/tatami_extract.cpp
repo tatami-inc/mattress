@@ -9,7 +9,7 @@
 
 #include "tatami/tatami.hpp"
 
-pybind11::array_t<mattress::MatrixValue> tatami_extract_dense_subset(
+pybind11::array_t<mattress::Value> tatami_extract_dense_subset(
     std::uintptr_t ptr,
     bool row_noop,
     const pybind11::array& row_sub,
@@ -19,20 +19,20 @@ pybind11::array_t<mattress::MatrixValue> tatami_extract_dense_subset(
     auto mat = mattress::cast(ptr)->ptr;
 
     if (!row_noop) {
-        auto rptr = check_numpy_array<mattress::MatrixIndex>(row_sub);
-        auto tmp = tatami::make_DelayedSubset<0>(std::move(mat), tatami::ArrayView<mattress::MatrixIndex>(rptr, row_sub.size()));
+        auto rptr = check_numpy_array<mattress::Index>(row_sub);
+        auto tmp = tatami::make_DelayedSubset<0>(std::move(mat), tatami::ArrayView<mattress::Index>(rptr, row_sub.size()));
         mat.swap(tmp);
     }
 
     if (!col_noop) {
-        auto cptr = check_numpy_array<mattress::MatrixIndex>(col_sub);
-        auto tmp = tatami::make_DelayedSubset<1>(std::move(mat), tatami::ArrayView<mattress::MatrixIndex>(cptr, col_sub.size()));
+        auto cptr = check_numpy_array<mattress::Index>(col_sub);
+        auto tmp = tatami::make_DelayedSubset<1>(std::move(mat), tatami::ArrayView<mattress::Index>(cptr, col_sub.size()));
         mat.swap(tmp);
     }
 
     const auto NR = mat->nrow(), NC = mat->ncol();
-    pybind11::array_t<mattress::MatrixValue, pybind11::array::f_style> output({ cast_Index_to_ArrayExtent(NR), cast_Index_to_ArrayExtent(NC) });
-    auto optr = static_cast<mattress::MatrixValue*>(output.request().ptr);
+    pybind11::array_t<mattress::Value, pybind11::array::f_style> output({ cast_Index_to_ArrayExtent(NR), cast_Index_to_ArrayExtent(NC) });
+    auto optr = static_cast<mattress::Value*>(output.request().ptr);
 
     // Don't bother attempting parallelization here, as the delayedarray generic doesn't accept additional arguments.
     tatami::convert_to_dense(*mat, false, optr, {});
@@ -49,14 +49,14 @@ pybind11::object tatami_extract_sparse_subset(
     auto mat = mattress::cast(ptr)->ptr;
 
     if (!row_noop) {
-        auto rptr = check_numpy_array<mattress::MatrixIndex>(row_sub);
-        auto tmp = tatami::make_DelayedSubset<0>(std::move(mat), tatami::ArrayView<mattress::MatrixIndex>(rptr, row_sub.size()));
+        auto rptr = check_numpy_array<mattress::Index>(row_sub);
+        auto tmp = tatami::make_DelayedSubset<0>(std::move(mat), tatami::ArrayView<mattress::Index>(rptr, row_sub.size()));
         mat.swap(tmp);
     }
 
     if (!col_noop) {
-        auto cptr = check_numpy_array<mattress::MatrixIndex>(col_sub);
-        auto tmp = tatami::make_DelayedSubset<1>(std::move(mat), tatami::ArrayView<mattress::MatrixIndex>(cptr, col_sub.size()));
+        auto cptr = check_numpy_array<mattress::Index>(col_sub);
+        auto tmp = tatami::make_DelayedSubset<1>(std::move(mat), tatami::ArrayView<mattress::Index>(cptr, col_sub.size()));
         mat.swap(tmp);
     }
 
@@ -64,13 +64,13 @@ pybind11::object tatami_extract_sparse_subset(
     auto content = tatami::create_container_of_Index_size<pybind11::list>(NC);
     if (mat->prefer_rows()) {
         // First pass to extract the content (this could be parallelized).
-        auto vcollection = tatami::create_container_of_Index_size<std::vector<std::vector<mattress::MatrixValue> > >(NR);
-        auto icollection = tatami::create_container_of_Index_size<std::vector<std::vector<mattress::MatrixIndex> > >(NR);
-        auto ranges = tatami::create_container_of_Index_size<std::vector<tatami::SparseRange<mattress::MatrixValue, mattress::MatrixIndex> > >(NR);
+        auto vcollection = tatami::create_container_of_Index_size<std::vector<std::vector<mattress::Value> > >(NR);
+        auto icollection = tatami::create_container_of_Index_size<std::vector<std::vector<mattress::Index> > >(NR);
+        auto ranges = tatami::create_container_of_Index_size<std::vector<tatami::SparseRange<mattress::Value, mattress::Index> > >(NR);
 
-        auto ext = tatami::consecutive_extractor<true, mattress::MatrixValue, mattress::MatrixIndex>(*mat, true, 0, NR);
-        auto vbuffer = tatami::create_container_of_Index_size<std::vector<mattress::MatrixValue> >(NC);
-        auto ibuffer = tatami::create_container_of_Index_size<std::vector<mattress::MatrixIndex> >(NC);
+        auto ext = tatami::consecutive_extractor<true, mattress::Value, mattress::Index>(*mat, true, 0, NR);
+        auto vbuffer = tatami::create_container_of_Index_size<std::vector<mattress::Value> >(NC);
+        auto ibuffer = tatami::create_container_of_Index_size<std::vector<mattress::Index> >(NC);
 
         for (I<decltype(NR)> r = 0; r < NR; ++r) {
             auto info = ext->fetch(vbuffer.data(), ibuffer.data());
@@ -86,25 +86,25 @@ pybind11::object tatami_extract_sparse_subset(
         }
 
         // Second pass to pre-allocate the pybind arrays.
-        auto counts = tatami::create_container_of_Index_size<std::vector<mattress::MatrixIndex> >(NC);
+        auto counts = tatami::create_container_of_Index_size<std::vector<mattress::Index> >(NC);
         for (I<decltype(NR)> r = 0; r < NR; ++r) {
             const auto& info = ranges[r];
             for (I<decltype(info.number)> i = 0; i < info.number; ++i) {
                 counts[info.index[i]] += 1;
             }
         }
-        auto ires = tatami::create_container_of_Index_size<std::vector<pybind11::array_t<mattress::MatrixIndex> > >(NC);
-        auto vres = tatami::create_container_of_Index_size<std::vector<pybind11::array_t<mattress::MatrixValue> > >(NC);
-        auto iptrs = tatami::create_container_of_Index_size<std::vector<mattress::MatrixIndex*> >(NC);
-        auto vptrs = tatami::create_container_of_Index_size<std::vector<mattress::MatrixValue*> >(NC);
-        tatami::cast_Index_to_container_size<pybind11::array_t<mattress::MatrixIndex> >(NR); // check that all allocations inside the loop are safe.
-        tatami::cast_Index_to_container_size<pybind11::array_t<mattress::MatrixValue> >(NR);
+        auto ires = tatami::create_container_of_Index_size<std::vector<pybind11::array_t<mattress::Index> > >(NC);
+        auto vres = tatami::create_container_of_Index_size<std::vector<pybind11::array_t<mattress::Value> > >(NC);
+        auto iptrs = tatami::create_container_of_Index_size<std::vector<mattress::Index*> >(NC);
+        auto vptrs = tatami::create_container_of_Index_size<std::vector<mattress::Value*> >(NC);
+        tatami::cast_Index_to_container_size<pybind11::array_t<mattress::Index> >(NR); // check that all allocations inside the loop are safe.
+        tatami::cast_Index_to_container_size<pybind11::array_t<mattress::Value> >(NR);
         for (I<decltype(NC)> c = 0; c < NC; ++c) {
             if (counts[c]) {
-                ires[c] = pybind11::array_t<mattress::MatrixIndex>(counts[c]);
-                iptrs[c] = static_cast<mattress::MatrixIndex*>(ires[c].request().ptr);
-                vres[c] = pybind11::array_t<mattress::MatrixValue>(counts[c]);
-                vptrs[c] = static_cast<mattress::MatrixValue*>(vres[c].request().ptr);
+                ires[c] = pybind11::array_t<mattress::Index>(counts[c]);
+                iptrs[c] = static_cast<mattress::Index*>(ires[c].request().ptr);
+                vres[c] = pybind11::array_t<mattress::Value>(counts[c]);
+                vptrs[c] = static_cast<mattress::Value*>(vres[c].request().ptr);
             }
         }
 
@@ -131,18 +131,18 @@ pybind11::object tatami_extract_sparse_subset(
         }
 
     } else {
-        auto ext = tatami::consecutive_extractor<true, mattress::MatrixValue, mattress::MatrixIndex>(*mat, false, 0, NC);
-        auto vbuffer = tatami::create_container_of_Index_size<std::vector<mattress::MatrixValue> >(NC);
-        auto ibuffer = tatami::create_container_of_Index_size<std::vector<mattress::MatrixIndex> >(NC);
-        tatami::cast_Index_to_container_size<pybind11::array_t<mattress::MatrixIndex> >(NR); // check that all allocations inside the loop are safe.
-        tatami::cast_Index_to_container_size<pybind11::array_t<mattress::MatrixValue> >(NR);
+        auto ext = tatami::consecutive_extractor<true, mattress::Value, mattress::Index>(*mat, false, 0, NC);
+        auto vbuffer = tatami::create_container_of_Index_size<std::vector<mattress::Value> >(NC);
+        auto ibuffer = tatami::create_container_of_Index_size<std::vector<mattress::Index> >(NC);
+        tatami::cast_Index_to_container_size<pybind11::array_t<mattress::Index> >(NR); // check that all allocations inside the loop are safe.
+        tatami::cast_Index_to_container_size<pybind11::array_t<mattress::Value> >(NR);
 
         for (I<decltype(NC)> c = 0; c < NC; ++c) {
             auto info = ext->fetch(vbuffer.data(), ibuffer.data());
             if (info.number) {
                 pybind11::list tmp(2);
-                tmp[0] = pybind11::array_t<mattress::MatrixIndex>(info.number, info.index);
-                tmp[1] = pybind11::array_t<mattress::MatrixValue>(info.number, info.value);
+                tmp[0] = pybind11::array_t<mattress::Index>(info.number, info.index);
+                tmp[1] = pybind11::array_t<mattress::Value>(info.number, info.value);
                 content[c] = std::move(tmp);
             } else {
                 content[c] = pybind11::none();

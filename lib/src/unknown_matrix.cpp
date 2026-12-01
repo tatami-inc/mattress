@@ -8,7 +8,7 @@ std::uintptr_t initialize_unknown_matrix(const pybind11::object& input, std::siz
     tmp->original = input;
     tatami_python::UnknownMatrixOptions opt;
     opt.maximum_cache_size = cache_size;
-    tmp->ptr.reset(new tatami_python::UnknownMatrix<mattress::MatrixValue, mattress::MatrixIndex>(input, opt));
+    tmp->ptr.reset(new tatami_python::UnknownMatrix<mattress::Value, mattress::Index>(input, opt));
     return mattress::cast(tmp.release());
 }
 

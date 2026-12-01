@@ -12,7 +12,7 @@
 #include <cstdint>
 
 template<typename Type_>
-std::uintptr_t initialize_dense_matrix_internal(const mattress::MatrixIndex nr, const mattress::MatrixIndex nc, const pybind11::array& buffer) {
+std::uintptr_t initialize_dense_matrix_internal(const mattress::Index nr, const mattress::Index nc, const pybind11::array& buffer) {
     const auto expected = sanisizer::product<std::size_t>(nr, nc); // we'll eventually need this as a size_t in ArrayView(), so might as well.
     if (!sanisizer::is_equal(buffer.size(), expected)) {
         throw std::runtime_error("unexpected size for the dense matrix buffer");
@@ -31,13 +31,13 @@ std::uintptr_t initialize_dense_matrix_internal(const mattress::MatrixIndex nr, 
     auto tmp = std::make_unique<mattress::BoundMatrix>();
     auto ptr = get_numpy_array_data<Type_>(buffer);
     tatami::ArrayView<Type_> view(ptr, expected);
-    tmp->ptr.reset(new tatami::DenseMatrix<mattress::MatrixValue, mattress::MatrixIndex, I<decltype(view)> >(nr, nc, std::move(view), byrow));
+    tmp->ptr.reset(new tatami::DenseMatrix<mattress::Value, mattress::Index, I<decltype(view)> >(nr, nc, std::move(view), byrow));
     tmp->original = buffer;
 
     return mattress::cast(tmp.release());
 }
 
-std::uintptr_t initialize_dense_matrix(const mattress::MatrixIndex nr, const mattress::MatrixIndex nc, const pybind11::array& buffer) {
+std::uintptr_t initialize_dense_matrix(const mattress::Index nr, const mattress::Index nc, const pybind11::array& buffer) {
     // Don't make any kind of copy of buffer to coerce the type or storage
     // order, as this should be handled by the caller; we don't provide any
     // protection from GC for the arrays referenced by the views. 

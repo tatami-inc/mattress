@@ -15,8 +15,8 @@
 
 template<typename Data_, typename Index_>
 std::uintptr_t initialize_compressed_sparse_matrix_raw(
-    const mattress::MatrixIndex nr,
-    const mattress::MatrixValue nc,
+    const mattress::Index nr,
+    const mattress::Value nc,
     const pybind11::array& data,
     const pybind11::array& index,
     const pybind11::array& indptr,
@@ -29,8 +29,8 @@ std::uintptr_t initialize_compressed_sparse_matrix_raw(
     auto tmp = std::make_unique<mattress::BoundMatrix>();
     tmp->ptr.reset(
         new tatami::CompressedSparseMatrix<
-            mattress::MatrixValue,
-            mattress::MatrixIndex,
+            mattress::Value,
+            mattress::Index,
             I<decltype(dview)>,
             I<decltype(iview)>,
             I<decltype(pview)>
@@ -56,8 +56,8 @@ std::uintptr_t initialize_compressed_sparse_matrix_raw(
 
 template<typename Data_>
 std::uintptr_t initialize_compressed_sparse_matrix_itype(
-    const mattress::MatrixIndex nr,
-    const mattress::MatrixValue nc,
+    const mattress::Index nr,
+    const mattress::Value nc,
     const pybind11::array& data,
     const pybind11::array& index,
     const pybind11::array& indptr,
@@ -95,8 +95,8 @@ std::uintptr_t initialize_compressed_sparse_matrix_itype(
 }
 
 std::uintptr_t initialize_compressed_sparse_matrix(
-    const mattress::MatrixIndex nr,
-    const mattress::MatrixValue nc,
+    const mattress::Index nr,
+    const mattress::Value nc,
     const pybind11::array& data,
     const pybind11::array& index,
     const pybind11::array& indptr,

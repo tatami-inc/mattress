@@ -19,22 +19,22 @@ pybind11::array tatami_multiply_vector(std::uintptr_t ptr, const pybind11::array
     tatami_mult::set_num_threads(opt, num_threads); 
 
     auto mat = mattress::cast(ptr)->ptr;
-    auto rptr = check_numpy_array<mattress::MatrixValue>(other);
+    auto rptr = check_numpy_array<mattress::Value>(other);
 
     if (right) {
         if (!sanisizer::is_equal(other.size(), mat->ncol())) {
             throw std::runtime_error("length of RHS vector does not match the number of matrix columns");
         }
-        auto output = tatami::create_container_of_Index_size<pybind11::array_t<mattress::MatrixValue> >(mat->nrow());
-        tatami_mult::multiply_with_single_vector(*mat, rptr, static_cast<mattress::MatrixValue*>(output.request().ptr), opt);
+        auto output = tatami::create_container_of_Index_size<pybind11::array_t<mattress::Value> >(mat->nrow());
+        tatami_mult::multiply_with_single_vector(*mat, rptr, static_cast<mattress::Value*>(output.request().ptr), opt);
         return output;
 
     } else {
         if (!sanisizer::is_equal(other.size(), mat->nrow())) {
             throw std::runtime_error("length of LHS vector does not match the number of matrix rows");
         }
-        auto output = tatami::create_container_of_Index_size<pybind11::array_t<mattress::MatrixValue> >(mat->ncol());
-        tatami_mult::multiply_with_single_vector(rptr, *mat, static_cast<mattress::MatrixValue*>(output.request().ptr), opt);
+        auto output = tatami::create_container_of_Index_size<pybind11::array_t<mattress::Value> >(mat->ncol());
+        tatami_mult::multiply_with_single_vector(rptr, *mat, static_cast<mattress::Value*>(output.request().ptr), opt);
         return output;
     }
 }
@@ -56,10 +56,10 @@ pybind11::array tatami_multiply_columns(std::uintptr_t ptr, const pybind11::arra
         throw std::runtime_error("'other' should be a column-major matrix");
     }
 
-    if (!other.dtype().is(pybind11::dtype::of<mattress::MatrixValue>())) {
+    if (!other.dtype().is(pybind11::dtype::of<mattress::Value>())) {
         throw std::runtime_error("unexpected dtype for NumPy array");
     }
-    const auto otherptr = get_numpy_array_data<mattress::MatrixValue>(other);
+    const auto otherptr = get_numpy_array_data<mattress::Value>(other);
 
     if (right) {
         const auto common_dim = otherrow;
@@ -71,7 +71,7 @@ pybind11::array tatami_multiply_columns(std::uintptr_t ptr, const pybind11::arra
         }
 
         const auto out_nrow = mat->nrow();
-        pybind11::array_t<mattress::MatrixValue, pybind11::array::f_style> output({ cast_Index_to_ArrayExtent(out_nrow), num_other });
+        pybind11::array_t<mattress::Value, pybind11::array::f_style> output({ cast_Index_to_ArrayExtent(out_nrow), num_other });
         const auto optr = static_cast<double*>(output.request().ptr);
 
         sanisizer::product<std::size_t>(num_other, common_dim); // check outside the functor so that we can do unsafe products inside the functor.
@@ -108,15 +108,15 @@ pybind11::array tatami_multiply_columns(std::uintptr_t ptr, const pybind11::arra
         const auto common_dim = othercol;
         const auto num_other = otherrow;
 
-        tatami::DelayedTranspose<mattress::MatrixValue, mattress::MatrixIndex> alt(mattress::cast(ptr)->ptr);
+        tatami::DelayedTranspose<mattress::Value, mattress::Index> alt(mattress::cast(ptr)->ptr);
         if (!sanisizer::is_equal(common_dim, alt.ncol())) {
             throw std::runtime_error("number of columns of 'vals' does not match the number of rows of 'x'");
         }
 
         // We'll treat the output as row-major in our (conceptually) everything-is-transposed state.
         const auto out_nrow = alt.nrow();
-        pybind11::array_t<mattress::MatrixValue, pybind11::array::f_style> output({ num_other, cast_Index_to_ArrayExtent(out_nrow) });
-        const auto optr = static_cast<mattress::MatrixValue*>(output.request().ptr);
+        pybind11::array_t<mattress::Value, pybind11::array::f_style> output({ num_other, cast_Index_to_ArrayExtent(out_nrow) });
+        const auto optr = static_cast<mattress::Value*>(output.request().ptr);
 
         sanisizer::product<std::size_t>(num_other, common_dim); // check outside the functor so that we can do unsafe products inside the functor.
         auto fetch_other_row = [&](std::size_t rrow) -> const double* { return otherptr + sanisizer::product_unsafe<std::size_t>(rrow, num_other); };
@@ -164,7 +164,7 @@ pybind11::array tatami_multiply_matrix(std::uintptr_t ptr1, std::uintptr_t ptr2,
         throw std::runtime_error("inconsistent common dimensions for matrix multiplication");
     }
 
-    pybind11::array_t<mattress::MatrixValue, pybind11::array::f_style> output({ cast_Index_to_ArrayExtent(lmat->nrow()), cast_Index_to_ArrayExtent(rmat->ncol()) });
+    pybind11::array_t<mattress::Value, pybind11::array::f_style> output({ cast_Index_to_ArrayExtent(lmat->nrow()), cast_Index_to_ArrayExtent(rmat->ncol()) });
     sanisizer::product<std::size_t>(lmat->nrow(), rmat->ncol()); // check that array is accessible via a size_t.
     tatami_mult::multiply_with_matrix(*lmat, *rmat, static_cast<double*>(output.request().ptr), false, opt);
     return output;

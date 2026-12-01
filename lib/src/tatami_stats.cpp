@@ -11,7 +11,7 @@
 #include "tatami_stats/tatami_stats.hpp"
 #include "sanisizer/sanisizer.hpp"
 
-pybind11::array_t<mattress::MatrixValue> tatami_sums(std::uintptr_t ptr, bool row, int num_threads) {
+pybind11::array_t<mattress::Value> tatami_sums(std::uintptr_t ptr, bool row, int num_threads) {
     tatami_stats::SumOptions opt;
     opt.num_threads = num_threads;
     if (num_threads < 1) {
@@ -22,8 +22,8 @@ pybind11::array_t<mattress::MatrixValue> tatami_sums(std::uintptr_t ptr, bool ro
     const auto NR = mat->nrow();
     const auto NC = mat->ncol();
 
-    auto output = tatami::create_container_of_Index_size<pybind11::array_t<mattress::MatrixValue> >(row ? NR : NC);
-    tatami_stats::sum(row, *mat, static_cast<mattress::MatrixValue*>(output.request().ptr), opt);
+    auto output = tatami::create_container_of_Index_size<pybind11::array_t<mattress::Value> >(row ? NR : NC);
+    tatami_stats::sum(row, *mat, static_cast<mattress::Value*>(output.request().ptr), opt);
     return output;
 }
 
@@ -39,11 +39,11 @@ pybind11::tuple tatami_variances(std::uintptr_t ptr, bool row, int num_threads) 
     const auto NC = mat->ncol();
     const auto target_dim = (row ? NR : NC);
 
-    tatami_stats::VarianceBuffers<mattress::MatrixValue> buf;
-    auto voutput = tatami::create_container_of_Index_size<pybind11::array_t<mattress::MatrixValue> >(target_dim);
-    buf.variance = static_cast<mattress::MatrixValue*>(voutput.request().ptr);
-    auto moutput = tatami::create_container_of_Index_size<pybind11::array_t<mattress::MatrixValue> >(target_dim);
-    buf.mean = static_cast<mattress::MatrixValue*>(moutput.request().ptr);
+    tatami_stats::VarianceBuffers<mattress::Value> buf;
+    auto voutput = tatami::create_container_of_Index_size<pybind11::array_t<mattress::Value> >(target_dim);
+    buf.variance = static_cast<mattress::Value*>(voutput.request().ptr);
+    auto moutput = tatami::create_container_of_Index_size<pybind11::array_t<mattress::Value> >(target_dim);
+    buf.mean = static_cast<mattress::Value*>(moutput.request().ptr);
 
     tatami_stats::variance(row, *mat, buf, opt);
 
@@ -53,7 +53,7 @@ pybind11::tuple tatami_variances(std::uintptr_t ptr, bool row, int num_threads) 
     return output;
 }
 
-pybind11::array_t<mattress::MatrixValue> tatami_medians(std::uintptr_t ptr, bool row, int num_threads) {
+pybind11::array_t<mattress::Value> tatami_medians(std::uintptr_t ptr, bool row, int num_threads) {
     tatami_stats::MedianOptions opt;
     opt.num_threads = num_threads;
     if (num_threads < 1) {
@@ -64,8 +64,8 @@ pybind11::array_t<mattress::MatrixValue> tatami_medians(std::uintptr_t ptr, bool
     const auto NR = mat->nrow();
     const auto NC = mat->ncol();
 
-    auto output = tatami::create_container_of_Index_size<pybind11::array_t<mattress::MatrixValue> >(row ? NR : NC);
-    tatami_stats::median(row, *mat, static_cast<mattress::MatrixValue*>(output.request().ptr), opt);
+    auto output = tatami::create_container_of_Index_size<pybind11::array_t<mattress::Value> >(row ? NR : NC);
+    tatami_stats::median(row, *mat, static_cast<mattress::Value*>(output.request().ptr), opt);
     return output;
 }
 
@@ -81,12 +81,12 @@ pybind11::tuple tatami_ranges(std::uintptr_t ptr, bool row, int num_threads) {
     const auto NC = mat->ncol();
 
     const auto outlen = row ? NR : NC;
-    auto minout = tatami::create_container_of_Index_size<pybind11::array_t<mattress::MatrixValue> >(outlen);
-    auto maxout = tatami::create_container_of_Index_size<pybind11::array_t<mattress::MatrixValue> >(outlen);
+    auto minout = tatami::create_container_of_Index_size<pybind11::array_t<mattress::Value> >(outlen);
+    auto maxout = tatami::create_container_of_Index_size<pybind11::array_t<mattress::Value> >(outlen);
 
-    tatami_stats::RangeBuffers<mattress::MatrixValue> buf;
-    buf.minimum = static_cast<mattress::MatrixValue*>(minout.request().ptr);
-    buf.maximum = static_cast<mattress::MatrixValue*>(maxout.request().ptr);
+    tatami_stats::RangeBuffers<mattress::Value> buf;
+    buf.minimum = static_cast<mattress::Value*>(minout.request().ptr);
+    buf.maximum = static_cast<mattress::Value*>(maxout.request().ptr);
     tatami_stats::range(row, *mat, buf, opt);
 
     pybind11::tuple output(2);
@@ -95,7 +95,7 @@ pybind11::tuple tatami_ranges(std::uintptr_t ptr, bool row, int num_threads) {
     return output;
 }
 
-pybind11::array_t<mattress::MatrixIndex> tatami_nan_counts(std::uintptr_t ptr, bool row, int num_threads) {
+pybind11::array_t<mattress::Index> tatami_nan_counts(std::uintptr_t ptr, bool row, int num_threads) {
     tatami_stats::CountOptions opt;
     opt.num_threads = num_threads;
     if (num_threads < 1) {
@@ -106,12 +106,12 @@ pybind11::array_t<mattress::MatrixIndex> tatami_nan_counts(std::uintptr_t ptr, b
     const auto NR = mat->nrow();
     const auto NC = mat->ncol();
 
-    auto output = tatami::create_container_of_Index_size<pybind11::array_t<mattress::MatrixValue> >(row ? NR : NC);
+    auto output = tatami::create_container_of_Index_size<pybind11::array_t<mattress::Value> >(row ? NR : NC);
     tatami_stats::count(
         row,
         *mat,
-        static_cast<mattress::MatrixValue*>(output.request().ptr),
-        [](mattress::MatrixValue val) -> bool {
+        static_cast<mattress::Value*>(output.request().ptr),
+        [](mattress::Value val) -> bool {
             return std::isnan(val);
         },
         opt
@@ -119,29 +119,29 @@ pybind11::array_t<mattress::MatrixIndex> tatami_nan_counts(std::uintptr_t ptr, b
     return output;
 }
 
-inline pybind11::array allocate_output_matrix(mattress::MatrixIndex num_groups, mattress::MatrixIndex otherdim, bool row) {
+inline pybind11::array allocate_output_matrix(mattress::Index num_groups, mattress::Index otherdim, bool row) {
     if (row) {
-        return pybind11::array_t<mattress::MatrixValue, pybind11::array::f_style>({ cast_Index_to_ArrayExtent(otherdim), cast_Index_to_ArrayExtent(num_groups) });
+        return pybind11::array_t<mattress::Value, pybind11::array::f_style>({ cast_Index_to_ArrayExtent(otherdim), cast_Index_to_ArrayExtent(num_groups) });
     } else {
-        return pybind11::array_t<mattress::MatrixValue, pybind11::array::c_style>({ cast_Index_to_ArrayExtent(num_groups), cast_Index_to_ArrayExtent(otherdim) });
+        return pybind11::array_t<mattress::Value, pybind11::array::c_style>({ cast_Index_to_ArrayExtent(num_groups), cast_Index_to_ArrayExtent(otherdim) });
     }
 }
 
-auto allocate_output_ptrs(pybind11::array& x, mattress::MatrixIndex num_groups, mattress::MatrixIndex otherdim) {
+auto allocate_output_ptrs(pybind11::array& x, mattress::Index num_groups, mattress::Index otherdim) {
     sanisizer::product<std::size_t>(num_groups, otherdim); // check that this allocation doesn't overflow when accessed by raw pointers.
-    const auto xptr = static_cast<mattress::MatrixValue*>(x.request().ptr);
-    auto ptrs = sanisizer::create<std::vector<mattress::MatrixValue*> >(num_groups);
+    const auto xptr = static_cast<mattress::Value*>(x.request().ptr);
+    auto ptrs = sanisizer::create<std::vector<mattress::Value*> >(num_groups);
     for (I<decltype(num_groups)> g = 0; g < num_groups; ++g) {
         ptrs[g] = xptr + sanisizer::product_unsafe<std::size_t>(g, otherdim);
     }
     return ptrs;
 }
 
-pybind11::array_t<mattress::MatrixValue> tatami_group_sum(
+pybind11::array_t<mattress::Value> tatami_group_sum(
     std::uintptr_t ptr,
     bool row,
     const pybind11::array& grouping,
-    mattress::MatrixIndex num_groups,
+    mattress::Index num_groups,
     int num_threads
 ) {
     tatami_stats::GroupSumOptions opt;
@@ -154,7 +154,7 @@ pybind11::array_t<mattress::MatrixValue> tatami_group_sum(
     const auto NR = mat->nrow();
     const auto NC = mat->ncol();
 
-    const auto gptr = check_numpy_array<mattress::MatrixIndex>(grouping);
+    const auto gptr = check_numpy_array<mattress::Index>(grouping);
     if (!sanisizer::is_equal(grouping.size(), row ? NC : NR)) {
         throw std::runtime_error("length of 'group' is not consistent with the matrix dimensions");
     }
@@ -171,7 +171,7 @@ pybind11::tuple tatami_group_variance(
     std::uintptr_t ptr,
     bool row,
     const pybind11::array& grouping,
-    mattress::MatrixIndex num_groups,
+    mattress::Index num_groups,
     int num_threads
 ) {
     tatami_stats::GroupVarianceOptions opt;
@@ -184,7 +184,7 @@ pybind11::tuple tatami_group_variance(
     const auto NR = mat->nrow();
     const auto NC = mat->ncol();
 
-    const auto gptr = check_numpy_array<mattress::MatrixIndex>(grouping);
+    const auto gptr = check_numpy_array<mattress::Index>(grouping);
     if (!sanisizer::is_equal(grouping.size(), row ? NC : NR)) {
         throw std::runtime_error("length of 'group' is not consistent with the matrix dimensions");
     }
@@ -193,7 +193,7 @@ pybind11::tuple tatami_group_variance(
     auto voutput = allocate_output_matrix(num_groups, target_dim, row);
     auto moutput = allocate_output_matrix(num_groups, target_dim, row);
 
-    tatami_stats::GroupVarianceBuffers<mattress::MatrixValue> buf;
+    tatami_stats::GroupVarianceBuffers<mattress::Value> buf;
     buf.mean = allocate_output_ptrs(moutput, num_groups, target_dim);
     buf.variance = allocate_output_ptrs(voutput, num_groups, target_dim);
 
@@ -205,11 +205,11 @@ pybind11::tuple tatami_group_variance(
     return output;
 }
 
-pybind11::array_t<mattress::MatrixValue> tatami_group_median(
+pybind11::array_t<mattress::Value> tatami_group_median(
     std::uintptr_t ptr,
     bool row,
     const pybind11::array& grouping,
-    mattress::MatrixIndex num_groups,
+    mattress::Index num_groups,
     int num_threads
 ) {
     tatami_stats::GroupMedianOptions opt;
@@ -222,7 +222,7 @@ pybind11::array_t<mattress::MatrixValue> tatami_group_median(
     const auto NR = mat->nrow();
     const auto NC = mat->ncol();
 
-    auto gptr = check_numpy_array<mattress::MatrixIndex>(grouping);
+    auto gptr = check_numpy_array<mattress::Index>(grouping);
     if (!sanisizer::is_equal(grouping.size(), row ? NC : NR)) {
         throw std::runtime_error("length of 'grouping' is not consistent with the matrix dimensions");
     }

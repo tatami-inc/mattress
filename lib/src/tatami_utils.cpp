@@ -31,15 +31,15 @@ bool tatami_prefer_rows(std::uintptr_t ptr) {
     return mat->prefer_rows();
 }
 
-pybind11::array_t<mattress::MatrixValue> tatami_get_single(std::uintptr_t ptr, bool row, mattress::MatrixIndex i) {
+pybind11::array_t<mattress::Value> tatami_get_single(std::uintptr_t ptr, bool row, mattress::Index i) {
     const auto& mat = mattress::cast(ptr)->ptr;
     const auto NR = mat->nrow();
     const auto NC = mat->ncol();
 
-    auto output = tatami::create_container_of_Index_size<pybind11::array_t<mattress::MatrixValue> >(row ? NC : NR);
-    const auto optr = static_cast<mattress::MatrixValue*>(output.request().ptr);
+    auto output = tatami::create_container_of_Index_size<pybind11::array_t<mattress::Value> >(row ? NC : NR);
+    const auto optr = static_cast<mattress::Value*>(output.request().ptr);
 
-    auto ext = tatami::consecutive_extractor<false, mattress::MatrixValue, mattress::MatrixIndex>(*mat, row, i, 1);
+    auto ext = tatami::consecutive_extractor<false, mattress::Value, mattress::Index>(*mat, row, i, 1);
     auto out = ext->fetch(optr);
     tatami::copy_n(out, output.size(), optr);
     return output;

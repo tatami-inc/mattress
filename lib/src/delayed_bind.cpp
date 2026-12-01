@@ -10,7 +10,7 @@
 
 std::uintptr_t initialize_delayed_bind(const pybind11::list& inputs, int along) {
     const auto nmats = inputs.size();
-    auto combined = sanisizer::create<std::vector<std::shared_ptr<tatami::Matrix<mattress::MatrixValue, mattress::MatrixIndex> > > >(nmats);
+    auto combined = sanisizer::create<std::vector<std::shared_ptr<mattress::Matrix> > >(nmats);
     auto originals = sanisizer::create<pybind11::tuple>(inputs.size());
 
     for (I<decltype(nmats)> i = 0; i < nmats; ++i) {
@@ -20,7 +20,7 @@ std::uintptr_t initialize_delayed_bind(const pybind11::list& inputs, int along) 
     }
 
     auto tmp = std::make_unique<mattress::BoundMatrix>();
-    tmp->ptr.reset(new tatami::DelayedBind<mattress::MatrixValue, mattress::MatrixIndex>(std::move(combined), along == 0));
+    tmp->ptr.reset(new tatami::DelayedBind<mattress::Value, mattress::Index>(std::move(combined), along == 0));
     tmp->original = std::move(originals);
     return mattress::cast(tmp.release());
 }

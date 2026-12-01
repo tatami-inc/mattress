@@ -18,12 +18,26 @@ namespace mattress {
 /**
  * Type of the matrix value.
  */
-typedef double MatrixValue;
+typedef double Value;
 
 /**
  * Type of the matrix index.
  */
-typedef std::uint32_t MatrixIndex;
+typedef std::uint32_t Index;
+
+/**
+ * @cond
+ */
+typedef Value MatrixValue;
+typedef Index MatrixIndex;
+/**
+ * @endcond
+ */
+
+/**
+ * Alias to a `tatami::Matrix` with numeric values.
+ */
+typedef tatami::Matrix<Value, Index> Matrix;
 
 /**
  * @brief Pointer to a **tatami** matrix.
@@ -34,9 +48,9 @@ typedef std::uint32_t MatrixIndex;
  */
 struct BoundMatrix {
     /**
-     * Pointer to a `tatami::Matrix`.
+     * Pointer to a `Matrix`.
      */
-    std::shared_ptr<tatami::Matrix<MatrixValue, MatrixIndex> > ptr;
+    std::shared_ptr<Matrix> ptr;
 
     /**
      * Python object containing the data referenced by `ptr`.
