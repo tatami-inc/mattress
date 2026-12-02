@@ -6,7 +6,7 @@
 <link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="mattress" href="api/modules.html"><link rel="prev" title="Contributors" href="authors.html">
 
     <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Changelog - mattress 0.5.0.dev2 documentation</title>
+        <title>Changelog - mattress 0.5.0.dev3 documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx_autodoc_typehints.css?v=057ac668" />
@@ -162,7 +162,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="index.html"><div class="brand">mattress 0.5.0.dev2 documentation</div></a>
+      <a href="index.html"><div class="brand">mattress 0.5.0.dev3 documentation</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -183,7 +183,7 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="index.html">
   
-  <span class="sidebar-brand-text">mattress 0.5.0.dev2 documentation</span>
+  <span class="sidebar-brand-text">mattress 0.5.0.dev3 documentation</span>
   
 </a><form class="sidebar-search-container" method="get" action="search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -241,10 +241,19 @@
         <article role="main" id="furo-main-content">
           <section class="tex2jax_ignore mathjax_ignore" id="changelog">
 <h1>Changelog<a class="headerlink" href="#changelog" title="Link to this heading">¶</a></h1>
+<section id="version-0-5-0">
+<h2>Version 0.5.0<a class="headerlink" href="#version-0-5-0" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>Consolidated the row/column-specific <code class="docutils literal notranslate"><span class="pre">InitializedMatrix</span></code> methods into a single method that accepts a <code class="docutils literal notranslate"><span class="pre">row=</span></code> argument.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">InitializedMatrix.variance()</span></code> and <code class="docutils literal notranslate"><span class="pre">InitializeMatrix.group_variance()</span></code> now return the means as a by-product.</p></li>
+<li><p>Added methods for matrix multiplication of one or two <code class="docutils literal notranslate"><span class="pre">InitializedMatrix</span></code> instances.</p></li>
+<li><p>Shorten the type aliases in <code class="docutils literal notranslate"><span class="pre">mattress.h</span></code> for convenience.</p></li>
+</ul>
+</section>
 <section id="version-0-4-2">
 <h2>Version 0.4.2<a class="headerlink" href="#version-0-4-2" title="Link to this heading">¶</a></h2>
 <ul class="simple">
-<li><p>Bugfix for the <code class="docutils literal notranslate"><span class="pre">initialize()</span></code> method on <code class="docutils literal notranslate"><span class="pre">Subset</span></code> objects when the subset is a contiguous block starts at zero.</p></li>
+<li><p>Bugfix for the <code class="docutils literal notranslate"><span class="pre">initialize()</span></code> method on <code class="docutils literal notranslate"><span class="pre">Subset</span></code> objects when the subset is a contiguous block starting at zero.</p></li>
 </ul>
 </section>
 <section id="version-0-4-1">
@@ -343,6 +352,7 @@
           <div class="toc-tree">
             <ul>
 <li><a class="reference internal" href="#">Changelog</a><ul>
+<li><a class="reference internal" href="#version-0-5-0">Version 0.5.0</a></li>
 <li><a class="reference internal" href="#version-0-4-2">Version 0.4.2</a></li>
 <li><a class="reference internal" href="#version-0-4-1">Version 0.4.1</a></li>
 <li><a class="reference internal" href="#version-0-4-0">Version 0.4.0</a></li>
@@ -361,7 +371,7 @@
       
     </aside>
   </div>
-</div><script src="_static/documentation_options.js?v=2d9c0e3e"></script>
+</div><script src="_static/documentation_options.js?v=89e48a27"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>

@@ -5,7 +5,7 @@
     <meta name="color-scheme" content="light dark"><link rel="index" title="Index" href="../../genindex.html"><link rel="search" title="Search" href="../../search.html">
 
     <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>mattress._InitializedMatrix - mattress 0.5.0.dev2 documentation</title>
+        <title>mattress._InitializedMatrix - mattress 0.5.0.dev3 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
@@ -161,7 +161,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../index.html"><div class="brand">mattress 0.5.0.dev2 documentation</div></a>
+      <a href="../../index.html"><div class="brand">mattress 0.5.0.dev3 documentation</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -182,7 +182,7 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="../../index.html">
   
-  <span class="sidebar-brand-text">mattress 0.5.0.dev2 documentation</span>
+  <span class="sidebar-brand-text">mattress 0.5.0.dev3 documentation</span>
   
 </a><form class="sidebar-search-container" method="get" action="../../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -237,6 +237,7 @@
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">delayedarray</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">.</span><span class="w"> </span><span class="kn">import</span> <span class="n">_lib_mattress</span> <span class="k">as</span> <span class="n">lib</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">_sanitize_subset</span>
@@ -800,6 +801,126 @@
                 <span class="k">return</span> <span class="n">lib</span><span class="o">.</span><span class="n">tatami_multiply_columns</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_ptr</span><span class="p">,</span> <span class="n">numpy</span><span class="o">.</span><span class="n">asfortranarray</span><span class="p">(</span><span class="n">val</span><span class="p">),</span> <span class="n">right</span><span class="p">,</span> <span class="n">num_threads</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="k">return</span> <span class="n">lib</span><span class="o">.</span><span class="n">tatami_multiply_matrix</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_ptr</span><span class="p">,</span> <span class="n">val</span><span class="o">.</span><span class="n">ptr</span><span class="p">,</span> <span class="n">right</span><span class="p">,</span> <span class="n">num_threads</span><span class="p">)</span></div>
+
+
+    <span class="c1"># Deprecated methods for back-compatibility.</span>
+<div class="viewcode-block" id="InitializedMatrix.sparse">
+<a class="viewcode-back" href="../../api/mattress.html#mattress.InitializedMatrix.sparse">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">sparse</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="s2">"use 'is_sparse()' instead"</span><span class="p">,</span> <span class="n">category</span><span class="o">=</span><span class="ne">FutureWarning</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">is_sparse</span><span class="p">()</span></div>
+
+
+<div class="viewcode-block" id="InitializedMatrix.row">
+<a class="viewcode-back" href="../../api/mattress.html#mattress.InitializedMatrix.row">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">row</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">r</span><span class="p">):</span>
+        <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="s2">"use 'get(True, r)' instead"</span><span class="p">,</span> <span class="n">category</span><span class="o">=</span><span class="ne">FutureWarning</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="n">r</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="InitializedMatrix.column">
+<a class="viewcode-back" href="../../api/mattress.html#mattress.InitializedMatrix.column">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">column</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">c</span><span class="p">):</span>
+        <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="s2">"use 'get(False, c)' instead"</span><span class="p">,</span> <span class="n">category</span><span class="o">=</span><span class="ne">FutureWarning</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="kc">False</span><span class="p">,</span> <span class="n">c</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="InitializedMatrix.row_sums">
+<a class="viewcode-back" href="../../api/mattress.html#mattress.InitializedMatrix.row_sums">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">row_sums</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">num_threads</span> <span class="o">=</span> <span class="mi">1</span><span class="p">):</span>
+        <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="s2">"use 'sum(True)' instead"</span><span class="p">,</span> <span class="n">category</span><span class="o">=</span><span class="ne">FutureWarning</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="n">num_threads</span> <span class="o">=</span> <span class="n">num_threads</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="InitializedMatrix.column_sums">
+<a class="viewcode-back" href="../../api/mattress.html#mattress.InitializedMatrix.column_sums">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">column_sums</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">num_threads</span> <span class="o">=</span> <span class="mi">1</span><span class="p">):</span>
+        <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="s2">"use 'sum(False)' instead"</span><span class="p">,</span> <span class="n">category</span><span class="o">=</span><span class="ne">FutureWarning</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="kc">False</span><span class="p">,</span> <span class="n">num_threads</span> <span class="o">=</span> <span class="n">num_threads</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="InitializedMatrix.row_variances">
+<a class="viewcode-back" href="../../api/mattress.html#mattress.InitializedMatrix.row_variances">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">row_variances</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">num_threads</span> <span class="o">=</span> <span class="mi">1</span><span class="p">):</span>
+        <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="s2">"use 'variance(True)' instead"</span><span class="p">,</span> <span class="n">category</span><span class="o">=</span><span class="ne">FutureWarning</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">variance</span><span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="n">num_threads</span> <span class="o">=</span> <span class="n">num_threads</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span></div>
+
+
+<div class="viewcode-block" id="InitializedMatrix.column_variances">
+<a class="viewcode-back" href="../../api/mattress.html#mattress.InitializedMatrix.column_variances">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">column_variances</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">num_threads</span> <span class="o">=</span> <span class="mi">1</span><span class="p">):</span>
+        <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="s2">"use 'variance(False)' instead"</span><span class="p">,</span> <span class="n">category</span><span class="o">=</span><span class="ne">FutureWarning</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">variance</span><span class="p">(</span><span class="kc">False</span><span class="p">,</span> <span class="n">num_threads</span> <span class="o">=</span> <span class="n">num_threads</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span></div>
+
+
+<div class="viewcode-block" id="InitializedMatrix.row_ranges">
+<a class="viewcode-back" href="../../api/mattress.html#mattress.InitializedMatrix.row_ranges">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">row_ranges</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">num_threads</span> <span class="o">=</span> <span class="mi">1</span><span class="p">):</span>
+        <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="s2">"use 'range(True)' instead"</span><span class="p">,</span> <span class="n">category</span><span class="o">=</span><span class="ne">FutureWarning</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">range</span><span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="n">num_threads</span> <span class="o">=</span> <span class="n">num_threads</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="InitializedMatrix.column_ranges">
+<a class="viewcode-back" href="../../api/mattress.html#mattress.InitializedMatrix.column_ranges">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">column_ranges</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">num_threads</span> <span class="o">=</span> <span class="mi">1</span><span class="p">):</span>
+        <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="s2">"use 'range(False)' instead"</span><span class="p">,</span> <span class="n">category</span><span class="o">=</span><span class="ne">FutureWarning</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">range</span><span class="p">(</span><span class="kc">False</span><span class="p">,</span> <span class="n">num_threads</span> <span class="o">=</span> <span class="n">num_threads</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="InitializedMatrix.row_medians">
+<a class="viewcode-back" href="../../api/mattress.html#mattress.InitializedMatrix.row_medians">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">row_medians</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">num_threads</span> <span class="o">=</span> <span class="mi">1</span><span class="p">):</span>
+        <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="s2">"use 'median(True)' instead"</span><span class="p">,</span> <span class="n">category</span><span class="o">=</span><span class="ne">FutureWarning</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">median</span><span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="n">num_threads</span> <span class="o">=</span> <span class="n">num_threads</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="InitializedMatrix.column_medians">
+<a class="viewcode-back" href="../../api/mattress.html#mattress.InitializedMatrix.column_medians">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">column_medians</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">num_threads</span> <span class="o">=</span> <span class="mi">1</span><span class="p">):</span>
+        <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="s2">"use 'median(False)' instead"</span><span class="p">,</span> <span class="n">category</span><span class="o">=</span><span class="ne">FutureWarning</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">median</span><span class="p">(</span><span class="kc">False</span><span class="p">,</span> <span class="n">num_threads</span> <span class="o">=</span> <span class="n">num_threads</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="InitializedMatrix.row_sums_by_group">
+<a class="viewcode-back" href="../../api/mattress.html#mattress.InitializedMatrix.row_sums_by_group">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">row_sums_by_group</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">group</span><span class="p">,</span> <span class="n">num_threads</span> <span class="o">=</span> <span class="mi">1</span><span class="p">):</span>
+        <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="s2">"use 'group_sum(True, group)' instead"</span><span class="p">,</span> <span class="n">category</span><span class="o">=</span><span class="ne">FutureWarning</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">group_sum</span><span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="n">group</span><span class="p">,</span> <span class="n">num_threads</span> <span class="o">=</span> <span class="n">num_threads</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="InitializedMatrix.column_sums_by_group">
+<a class="viewcode-back" href="../../api/mattress.html#mattress.InitializedMatrix.column_sums_by_group">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">column_sums_by_group</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">group</span><span class="p">,</span> <span class="n">num_threads</span> <span class="o">=</span> <span class="mi">1</span><span class="p">):</span>
+        <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="s2">"use 'group_sum(False, group)' instead"</span><span class="p">,</span> <span class="n">category</span><span class="o">=</span><span class="ne">FutureWarning</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">group_sum</span><span class="p">(</span><span class="kc">False</span><span class="p">,</span> <span class="n">group</span><span class="p">,</span> <span class="n">num_threads</span> <span class="o">=</span> <span class="n">num_threads</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="InitializedMatrix.row_variances_by_group">
+<a class="viewcode-back" href="../../api/mattress.html#mattress.InitializedMatrix.row_variances_by_group">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">row_variances_by_group</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">group</span><span class="p">,</span> <span class="n">num_threads</span> <span class="o">=</span> <span class="mi">1</span><span class="p">):</span>
+        <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="s2">"use 'group_variance(True, group)' instead"</span><span class="p">,</span> <span class="n">category</span><span class="o">=</span><span class="ne">FutureWarning</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">group_variance</span><span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="n">group</span><span class="p">,</span> <span class="n">num_threads</span> <span class="o">=</span> <span class="n">num_threads</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span></div>
+
+
+<div class="viewcode-block" id="InitializedMatrix.column_variances_by_group">
+<a class="viewcode-back" href="../../api/mattress.html#mattress.InitializedMatrix.column_variances_by_group">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">column_variances_by_group</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">group</span><span class="p">,</span> <span class="n">num_threads</span> <span class="o">=</span> <span class="mi">1</span><span class="p">):</span>
+        <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="s2">"use 'group_variance(False, group)' instead"</span><span class="p">,</span> <span class="n">category</span><span class="o">=</span><span class="ne">FutureWarning</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">group_variance</span><span class="p">(</span><span class="kc">False</span><span class="p">,</span> <span class="n">group</span><span class="p">,</span> <span class="n">num_threads</span> <span class="o">=</span> <span class="n">num_threads</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span></div>
+
+
+<div class="viewcode-block" id="InitializedMatrix.row_medians_by_group">
+<a class="viewcode-back" href="../../api/mattress.html#mattress.InitializedMatrix.row_medians_by_group">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">row_medians_by_group</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">group</span><span class="p">,</span> <span class="n">num_threads</span> <span class="o">=</span> <span class="mi">1</span><span class="p">):</span>
+        <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="s2">"use 'group_median(True, group)' instead"</span><span class="p">,</span> <span class="n">category</span><span class="o">=</span><span class="ne">FutureWarning</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">group_median</span><span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="n">group</span><span class="p">,</span> <span class="n">num_threads</span> <span class="o">=</span> <span class="n">num_threads</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="InitializedMatrix.column_medians_by_group">
+<a class="viewcode-back" href="../../api/mattress.html#mattress.InitializedMatrix.column_medians_by_group">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">column_medians_by_group</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">group</span><span class="p">,</span> <span class="n">num_threads</span> <span class="o">=</span> <span class="mi">1</span><span class="p">):</span>
+        <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="s2">"use 'group_median(False)' instead"</span><span class="p">,</span> <span class="n">category</span><span class="o">=</span><span class="ne">FutureWarning</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">group_median</span><span class="p">(</span><span class="kc">False</span><span class="p">,</span> <span class="n">group</span><span class="p">,</span> <span class="n">num_threads</span> <span class="o">=</span> <span class="n">num_threads</span><span class="p">)</span></div>
 </div>
 
 
@@ -966,7 +1087,7 @@
       
     </aside>
   </div>
-</div><script src="../../_static/documentation_options.js?v=2d9c0e3e"></script>
+</div><script src="../../_static/documentation_options.js?v=89e48a27"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/scripts/furo.js?v=46bd48cc"></script>
