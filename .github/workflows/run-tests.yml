@@ -13,13 +13,19 @@ jobs:
       matrix:
         os: [ 'ubuntu-latest', 'macos-latest' ]
         python-version: [ 'latest', 'oldest' ]
-        force-copy: [ false ]
+        build-type: [ 'default' ]
         include:
           - os: 'ubuntu-latest'
             python-version: 'latest'
-            force-copy: true
+            build-type: 'force-copy'
+          - os: 'ubuntu-latest'
+            python-version: 'latest'
+            build-type: 'no-gil'
+          - os: 'macos-latest'
+            python-version: 'latest'
+            build-type: 'no-gil'
 
-    name: ${{ matrix.os }}, ${{ matrix.python-version }} Python, ${{ case(matrix.force-copy, 'force copy', 'default build') }}
+    name: ${{ matrix.os }}, ${{ matrix.python-version }} Python, ${{ matrix.build-type }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -34,14 +40,14 @@ jobs:
       - name: Setup Python
         uses: actions/setup-python@v6
         with:
-          python-version: ${{ steps.find-version.outputs.version }}
+          python-version: ${{ format('{0}{1}', steps.find-version.outputs.version, case(matrix.build-type == 'no-gil', 't', '')) }}
           cache: 'pip'
 
       - name: Get latest CMake
         uses: lukka/get-cmake@latest
 
       - name: Inject fetch-copy compilation flags
-        if: ${{ matrix.os.force-copy }}
+        if: ${{ matrix.build-type == 'force-copy' }}
         run: |
             cat setup.py | sed "s/#\"-DFORCE_COPY/\"-DFORCE_COPY/" > tmp
             mv tmp setup.py

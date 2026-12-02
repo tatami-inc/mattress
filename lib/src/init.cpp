@@ -16,7 +16,7 @@ void init_tatami_extract(pybind11::module&);
 void init_tatami_stats(pybind11::module&);
 void init_tatami_multiply(pybind11::module&);
 
-PYBIND11_MODULE(_lib_mattress, m) {
+PYBIND11_MODULE(_lib_mattress, m, pybind11::mod_gil_not_used()) {
     init_dense_matrix(m);
     init_compressed_sparse_matrix(m);
     init_fragmented_sparse_matrix(m);
