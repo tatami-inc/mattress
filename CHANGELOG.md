@@ -1,8 +1,15 @@
 # Changelog
 
+## Version 0.5.0
+
+- Consolidated the row/column-specific `InitializedMatrix` methods into a single method that accepts a `row=` argument.
+- `InitializedMatrix.variance()` and `InitializeMatrix.group_variance()` now return the means as a by-product.
+- Added methods for matrix multiplication of one or two `InitializedMatrix` instances.
+- Shorten the type aliases in `mattress.h` for convenience.
+
 ## Version 0.4.2
 
-- Bugfix for the `initialize()` method on `Subset` objects when the subset is a contiguous block starts at zero.
+- Bugfix for the `initialize()` method on `Subset` objects when the subset is a contiguous block starting at zero.
 
 ## Version 0.4.1
 
