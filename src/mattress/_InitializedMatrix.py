@@ -2,6 +2,7 @@ from typing import Tuple, Sequence, Optional, Union
 
 import numpy
 import delayedarray
+import warnings
 
 from . import _lib_mattress as lib
 from ._utils import _sanitize_subset
@@ -519,6 +520,75 @@ class InitializedMatrix:
                 return lib.tatami_multiply_columns(self._ptr, numpy.asfortranarray(val), right, num_threads)
         else:
             return lib.tatami_multiply_matrix(self._ptr, val.ptr, right, num_threads)
+
+    # Deprecated methods for back-compatibility.
+    def sparse(self):
+        warnings.warn("use 'is_sparse()' instead", category=FutureWarning)
+        return self.is_sparse()
+
+    def row(self, r):
+        warnings.warn("use 'get(True, r)' instead", category=FutureWarning)
+        return self.get(True, r)
+
+    def column(self, c):
+        warnings.warn("use 'get(False, c)' instead", category=FutureWarning)
+        return self.get(False, c)
+
+    def row_sums(self, num_threads = 1):
+        warnings.warn("use 'sum(True)' instead", category=FutureWarning)
+        return self.sum(True, num_threads = num_threads)
+
+    def column_sums(self, num_threads = 1):
+        warnings.warn("use 'sum(False)' instead", category=FutureWarning)
+        return self.sum(False, num_threads = num_threads)
+
+    def row_variances(self, num_threads = 1):
+        warnings.warn("use 'variance(True)' instead", category=FutureWarning)
+        return self.variance(True, num_threads = num_threads)[1]
+
+    def column_variances(self, num_threads = 1):
+        warnings.warn("use 'variance(False)' instead", category=FutureWarning)
+        return self.variance(False, num_threads = num_threads)[1]
+
+    def row_ranges(self, num_threads = 1):
+        warnings.warn("use 'range(True)' instead", category=FutureWarning)
+        return self.range(True, num_threads = num_threads)
+
+    def column_ranges(self, num_threads = 1):
+        warnings.warn("use 'range(False)' instead", category=FutureWarning)
+        return self.range(False, num_threads = num_threads)
+
+    def row_medians(self, num_threads = 1):
+        warnings.warn("use 'median(True)' instead", category=FutureWarning)
+        return self.median(True, num_threads = num_threads)
+
+    def column_medians(self, num_threads = 1):
+        warnings.warn("use 'median(False)' instead", category=FutureWarning)
+        return self.median(False, num_threads = num_threads)
+
+    def row_sums_by_group(self, group, num_threads = 1):
+        warnings.warn("use 'group_sum(True, group)' instead", category=FutureWarning)
+        return self.group_sum(True, group, num_threads = num_threads)
+
+    def column_sums_by_group(self, group, num_threads = 1):
+        warnings.warn("use 'group_sum(False, group)' instead", category=FutureWarning)
+        return self.group_sum(False, group, num_threads = num_threads)
+
+    def row_variances_by_group(self, group, num_threads = 1):
+        warnings.warn("use 'group_variance(True, group)' instead", category=FutureWarning)
+        return self.group_variance(True, group, num_threads = num_threads)[1]
+
+    def column_variances_by_group(self, group, num_threads = 1):
+        warnings.warn("use 'group_variance(False, group)' instead", category=FutureWarning)
+        return self.group_variance(False, group, num_threads = num_threads)[1]
+
+    def row_medians_by_group(self, group, num_threads = 1):
+        warnings.warn("use 'group_median(True, group)' instead", category=FutureWarning)
+        return self.group_median(True, group, num_threads = num_threads)
+
+    def column_medians_by_group(self, group, num_threads = 1):
+        warnings.warn("use 'group_median(False)' instead", category=FutureWarning)
+        return self.group_median(False, group, num_threads = num_threads)
 
 
 @delayedarray.is_sparse.register
