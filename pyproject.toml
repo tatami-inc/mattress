@@ -1,24 +1,36 @@
 [build-system]
-# AVOID CHANGING REQUIRES: IT WILL BE UPDATED BY PYSCAFFOLD!
-requires = ["setuptools>=46.1.0", "setuptools_scm[toml]>=5", "wheel", "assorthead==0.3.0.dev1", "pybind11"]
-build-backend = "setuptools.build_meta"
+requires = ["scikit-build-core", "pybind11", "assorthead==0.3.0.dev1"]
+build-backend = "scikit_build_core.build"
 
-[tool.setuptools_scm]
-# For smarter version schemes and other configuration options,
-# check out https://github.com/pypa/setuptools_scm
-version_scheme = "no-guess-dev"
+[project]
+name = "mattress"
+version = "0.5.0.dev4"
+description = "Python bindings to the C++ tatami library"
+authors = [
+    { name = "Aaron Lun", email =  "infinite.monkeys.with.keyboards@gmail.com" },
+    { name = "Jayaram Kancherla" }
+]
+license = "MIT"
+license-files = ["LICENSE.txt"]
+readme = "README.md"
+dependencies = [
+    "numpy",
+    "delayedarray",
+    "biocutils"
+]
 
-[tool.ruff]
-line-length = 120
-src = ["src"]
-exclude = ["tests", "*cpp*"]
-extend-ignore = ["F821"]
+[dependency-groups]
+test = [
+    "pytest",
+    "pytest-cov",
+    "scipy"
+]
 
-[tool.ruff.pydocstyle]
-convention = "google"
+[tool.scikit-build]
+build.verbose = true
 
-[tool.ruff.per-file-ignores]
-"__init__.py" = ["E402", "F401"]
-
-[tool.black]
-force-exclude = "__init__.py|cpphelpers|cpp"
+[project.urls]
+Homepage = "https://github.com/tatami-inc/mattress"
+Documentation = "https://tatami-inc.github.io/mattress"
+Repository = "https://github.com/tatami-inc/mattress"
+Issues = "https://github.com/tatami-inc/mattress/issues"
