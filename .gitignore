@@ -58,3 +58,5 @@ src/mattress/_lib_mattress.py
 *.pickle
 
 tests/test_docstrings.py
+quick-install.sh
+skbuild/
