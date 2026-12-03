@@ -34,3 +34,6 @@ Homepage = "https://github.com/tatami-inc/mattress"
 Documentation = "https://tatami-inc.github.io/mattress"
 Repository = "https://github.com/tatami-inc/mattress"
 Issues = "https://github.com/tatami-inc/mattress/issues"
+
+[tool.coverage.run]
+branch = true

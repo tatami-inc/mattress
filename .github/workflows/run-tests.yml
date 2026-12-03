@@ -61,4 +61,4 @@ jobs:
         run: python3 -m pip install --group test .
 
       - name: Test the package
-        run: python3 -m pytest --cov
+        run: python3 -m pytest --cov=mattress
