@@ -105,7 +105,14 @@ master_doc = "index"
 
 # General information about the project.
 project = "mattress"
-copyright = "2023, Jayaram Kancherla"
+
+import tomllib
+with open("AUTHORS.md", "w") as handle, open("../pyproject.toml", "rb") as py:
+    payload = tomllib.load(py)
+    handle.write("# Contributors\n\n")
+    for aut in payload["project"]["authors"]:
+        handle.write("* " + aut["name"] + " [" + aut["email"] + "](mailto:" + aut["email"] + ")\n")
+    handle.write("\n")
 
 # The version info for the project you're documenting, acts as replacement for
 # |version| and |release|, also used in various other places throughout the

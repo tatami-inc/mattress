@@ -7,8 +7,8 @@ name = "mattress"
 version = "0.5.0.dev4"
 description = "Python bindings to the C++ tatami library"
 authors = [
-    { name = "Aaron Lun", email =  "infinite.monkeys.with.keyboards@gmail.com" },
-    { name = "Jayaram Kancherla" }
+    { name = "Aaron Lun", email = "infinite.monkeys.with.keyboards@gmail.com" },
+    { name = "Jayaram Kancherla", email = "jayaram.kancherla@gmail.com" }
 ]
 license = "MIT"
 license-files = ["LICENSE.txt"]
