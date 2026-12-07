@@ -19,11 +19,15 @@ dependencies = [
     "biocutils"
 ]
 
+[project.optional-dependencies]
+all = [
+    "scipy"
+]
+
 [dependency-groups]
 test = [
     "pytest",
-    "pytest-cov",
-    "scipy"
+    "pytest-cov"
 ]
 
 [tool.scikit-build]

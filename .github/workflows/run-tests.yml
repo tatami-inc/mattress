@@ -38,7 +38,7 @@ jobs:
           which: ${{ matrix.python-version }}
 
       - name: Setup Python
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@v7
         with:
           python-version: ${{ format('{0}{1}', steps.find-version.outputs.version, case(matrix.build-type == 'no-gil', 't', '')) }}
           cache: 'pip'
@@ -58,7 +58,7 @@ jobs:
           cat src/mattress/*.py | sed "s/^/#/" | sed "s/^# *>>> /    /" >> tests/test_docstrings.py
 
       - name: Install the package
-        run: python3 -m pip install --group test .
+        run: python3 -m pip install --group test .[all]
 
       - name: Test the package
         run: python3 -m pytest --cov=mattress

@@ -71,6 +71,7 @@ jobs:
         uses: pypa/cibuildwheel@v4.3
         env:
           CIBW_PROJECT_REQUIRES_PYTHON: ${{ format('>={0}', steps.find-version.outputs.version) }}
+          CIBW_TEST_EXTRAS: all
           CIBW_TEST_GROUPS: test
           CIBW_TEST_COMMAND: "pytest {project}/tests"
 
